@@ -1,0 +1,1 @@
+# stremio-catalogo-es
