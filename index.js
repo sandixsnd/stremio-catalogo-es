@@ -216,7 +216,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
       });
     } else if (id === 'media-queer') {
       data = await tmdb('/discover/movie', {
-        with_keywords: '9833|34215|158718',
+        with_keywords: '9833|34215',
         sort_by: 'vote_average.desc',
         'vote_count.gte': 50,
         'vote_average.gte': 6.0,
