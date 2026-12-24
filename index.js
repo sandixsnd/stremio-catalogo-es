@@ -89,9 +89,9 @@ async function toMetas(results, type) {
 
 const manifest = {
   id: 'org.micatalogo.espanol',
-  version: '1.0.0',
+  version: '1.0.1',
   name: 'Catálogo Español',
-  description: 'Joyas ocultas, series cerradas y cine en español para Stremio',
+  description: 'Joyas ocultas, series cerradas, cine en español y media queer/sáfica para Stremio',
   resources: ['catalog'],
   types: ['movie', 'series'],
   idPrefixes: ['tt'],
@@ -130,6 +130,12 @@ const manifest = {
       type: 'movie',
       id: 'sci-fi-terror',
       name: 'Sci-Fi y Terror',
+      extra: [{ name: 'search', isRequired: false }, { name: 'skip', isRequired: false }]
+    },
+    {
+      type: 'movie',
+      id: 'media-queer',
+      name: 'Media Queer / Sáficas',
       extra: [{ name: 'search', isRequired: false }, { name: 'skip', isRequired: false }]
     }
   ]
@@ -205,6 +211,15 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
         sort_by: 'vote_average.desc',
         'vote_count.gte': 250,
         'vote_average.gte': 6.8,
+        include_adult: false,
+        page
+      });
+    } else if (id === 'media-queer') {
+      data = await tmdb('/discover/movie', {
+        with_keywords: '9833|34215|158718',
+        sort_by: 'vote_average.desc',
+        'vote_count.gte': 50,
+        'vote_average.gte': 6.0,
         include_adult: false,
         page
       });
